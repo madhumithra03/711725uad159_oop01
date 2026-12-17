@@ -20,3 +20,15 @@ class Library:
             result += f"\n- {item.describe()}, {item.loan_days()} days"
 
         return result
+
+    # Count library items
+    def __len__(self):
+        return len(self._items)
+
+    # Check whether title exists
+    def __contains__(self, title):
+        return any(item.title == title for item in self._items)
+
+    # Allow looping through library
+    def __iter__(self):
+        return iter(self._items)
